@@ -14,24 +14,23 @@ body{
   font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
   color:var(--text);
 
-  background-color: #111; /* fallback */
+  background-color: #111;
   background-image:
     linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
     url("./collage.jpg");
   background-repeat: no-repeat;
   background-position: center;
-  background-size: contain; /* desktop: show whole collage */
+  background-size: contain;
 }
-
-
 
 @media (max-width: 768px){
   body{
-    background-size: cover;        /* mobile: fill screen */
-    background-position: center;   /* adjust if needed: center 25% */
+    background-size: cover;
+    background-position: center;
   }
 }
 
+/* ====== DEPTH SYSTEM ====== */
 
 .wrap{
   min-height:100%;
@@ -40,7 +39,12 @@ body{
   padding:24px;
   position: relative;
   z-index: 1;
+
+  perspective: 1600px;
+  perspective-origin: center top;
 }
+
+/* ====== CARD ====== */
 
 .card{
   width:min(680px, 100%);
@@ -50,30 +54,66 @@ body{
   border-radius:24px;
   padding:28px;
 
-  /* Romantic glow */
   box-shadow:
-    0 0 40px rgba(255, 105, 180, 0.25),
-    0 10px 30px rgba(0,0,0,.18);
+    0 30px 80px rgba(0,0,0,0.35),
+    0 0 60px rgba(255, 105, 180, 0.35);
 
   position:relative;
   overflow:hidden;
 
-  /* Fade in nicely */
-  opacity: 0;
-  transform: translateY(10px);
-  animation: fadeInUp 900ms ease forwards;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+
+  opacity: 1;
+  transform: rotateX(0deg) scale(1);
+
+  transition:
+    transform 900ms cubic-bezier(.16,.84,.44,1),
+    opacity 600ms ease,
+    box-shadow 600ms ease,
+    filter 600ms ease,
+    visibility 0s linear 600ms;
 }
 
-@keyframes fadeInUp{
-  to { opacity: 1; transform: translateY(0); }
+/* Envelope closing */
+.card.is-hidden{
+  transform: rotateX(85deg) scale(0.9);
+  opacity: 0;
+  filter: brightness(0.9);
+
+  box-shadow:
+    0 10px 20px rgba(0,0,0,0.2);
+
+  pointer-events: none;
+  visibility: hidden;
 }
+
+/* Make visibility instant when reopening */
+.card:not(.is-hidden){
+  visibility: visible;
+  transition:
+    transform 900ms cubic-bezier(.16,.84,.44,1),
+    opacity 600ms ease,
+    box-shadow 600ms ease,
+    filter 600ms ease,
+    visibility 0s;
+}
+
+/* ====== BADGE (💌 button) ====== */
 
 .badge{
   position:absolute;
   top:18px;
   right:18px;
   font-size:28px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
 }
+
+/* ====== TEXT ====== */
 
 h1{ margin:0 0 8px; font-size:34px; color:#111827; }
 .lead{ margin:0 0 18px; color:var(--muted); font-size:18px; }
@@ -81,7 +121,7 @@ h1{ margin:0 0 8px; font-size:34px; color:#111827; }
 .question{
   margin:10px 0 22px;
   font-size:28px;
-  color:#ec4899; /* pink */
+  color:#ec4899;
 }
 
 .buttons{
@@ -109,7 +149,6 @@ h1{ margin:0 0 8px; font-size:34px; color:#111827; }
 .yes{ background:var(--yes); color:white; }
 .no{ background:var(--no); color:white; }
 
-/* Make No extra playful */
 .no:hover{
   transform: scale(0.92);
 }
@@ -125,11 +164,10 @@ h1{ margin:0 0 8px; font-size:34px; color:#111827; }
   align-items:center;
   font-size:18px;
 }
-.message p{
-  margin: 6px 0;
-}
+.message p{ margin: 6px 0; }
 
-/* Music row */
+/* ====== MUSIC ====== */
+
 .music{
   margin-top: 14px;
   display: flex;
@@ -152,6 +190,8 @@ h1{ margin:0 0 8px; font-size:34px; color:#111827; }
   font-size: 14px;
 }
 
+/* ====== DETAILS ====== */
+
 .details{
   margin-top:16px;
   color:var(--muted);
@@ -164,7 +204,6 @@ h1{ margin:0 0 8px; font-size:34px; color:#111827; }
 .details ul{
   margin:10px 0 0 18px;
 }
-.tiny{ font-size:12px; margin-top:10px; }
 
 .footer{
   margin-top:18px;
@@ -172,7 +211,8 @@ h1{ margin:0 0 8px; font-size:34px; color:#111827; }
   font-size:14px;
 }
 
-/* Hearts layer */
+/* ====== HEARTS ====== */
+
 .hearts-layer{
   position: fixed;
   inset: 0;
@@ -186,10 +226,11 @@ h1{ margin:0 0 8px; font-size:34px; color:#111827; }
   bottom: -40px;
   opacity: 0.85;
   will-change: transform, opacity;
-  filter: drop-shadow(0 4px 8px rgba(0,0,0,.18));
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,.25));
 }
 
-/* Love screen overlay */
+/* ====== LOVE SCREEN ====== */
+
 .love-screen{
   position: fixed;
   inset: 0;
@@ -206,18 +247,11 @@ h1{ margin:0 0 8px; font-size:34px; color:#111827; }
 
 .love-screen-inner{
   width: min(520px, 92vw);
-  background: rgba(255,255,255,0.92);
-  border: 1px solid rgba(255,255,255,0.7);
+  background: rgba(255,255,255,0.95);
   border-radius: 22px;
   padding: 22px;
   text-align: center;
-  box-shadow: 0 0 50px rgba(236,72,153,0.35);
-  animation: popIn 260ms ease-out;
-}
-
-@keyframes popIn{
-  from { transform: scale(0.96); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+  box-shadow: 0 0 80px rgba(236,72,153,0.4);
 }
 
 .love-emoji{
@@ -235,4 +269,34 @@ h1{ margin:0 0 8px; font-size:34px; color:#111827; }
   margin: 8px 0;
   color: #111827;
   font-size: 18px;
+}
+
+/* ====== OPEN FAB ====== */
+
+.open-fab{
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9997;
+
+  border: none;
+  border-radius: 999px;
+  padding: 12px 16px;
+  font-size: 16px;
+  cursor: pointer;
+
+  background: rgba(17,24,39,0.92);
+  color: white;
+  box-shadow: 0 20px 50px rgba(0,0,0,.4);
+
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+.open-fab.show{
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
