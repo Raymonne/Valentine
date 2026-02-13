@@ -1,0 +1,238 @@
+:root{
+  --card:#ffffffcc;
+  --text:#1f2937;
+  --muted:#4b5563;
+  --yes:#22c55e;
+  --no:#ef4444;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  color:var(--text);
+
+  background-color: #111; /* fallback */
+  background-image:
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+    url("./collage.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain; /* desktop: show whole collage */
+}
+
+
+
+@media (max-width: 768px){
+  body{
+    background-size: cover;        /* mobile: fill screen */
+    background-position: center;   /* adjust if needed: center 25% */
+  }
+}
+
+
+.wrap{
+  min-height:100%;
+  display:grid;
+  place-items:center;
+  padding:24px;
+  position: relative;
+  z-index: 1;
+}
+
+.card{
+  width:min(680px, 100%);
+  background:var(--card);
+  backdrop-filter: blur(10px);
+  border:1px solid #ffffff80;
+  border-radius:24px;
+  padding:28px;
+
+  /* Romantic glow */
+  box-shadow:
+    0 0 40px rgba(255, 105, 180, 0.25),
+    0 10px 30px rgba(0,0,0,.18);
+
+  position:relative;
+  overflow:hidden;
+
+  /* Fade in nicely */
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInUp 900ms ease forwards;
+}
+
+@keyframes fadeInUp{
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.badge{
+  position:absolute;
+  top:18px;
+  right:18px;
+  font-size:28px;
+}
+
+h1{ margin:0 0 8px; font-size:34px; color:#111827; }
+.lead{ margin:0 0 18px; color:var(--muted); font-size:18px; }
+
+.question{
+  margin:10px 0 22px;
+  font-size:28px;
+  color:#ec4899; /* pink */
+}
+
+.buttons{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  position:relative;
+  padding-bottom:8px;
+  min-height: 56px;
+}
+
+.btn{
+  border:none;
+  border-radius:999px;
+  padding:12px 18px;
+  font-size:18px;
+  cursor:pointer;
+  transition: transform .08s ease, filter .2s ease;
+  user-select:none;
+}
+
+.btn:active{ transform: scale(0.98); }
+.btn:hover{ filter: brightness(1.05); }
+
+.yes{ background:var(--yes); color:white; }
+.no{ background:var(--no); color:white; }
+
+/* Make No extra playful */
+.no:hover{
+  transform: scale(0.92);
+}
+
+.message{
+  margin-top:16px;
+  padding:14px 16px;
+  border-radius:16px;
+  background:#ffffffaa;
+  border:1px solid #ffffff80;
+  min-height:52px;
+  display:flex;
+  align-items:center;
+  font-size:18px;
+}
+.message p{
+  margin: 6px 0;
+}
+
+/* Music row */
+.music{
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.music-btn{
+  background: #111827;
+  color: #fff;
+}
+
+.music-btn.playing{
+  background: #7c3aed;
+}
+
+.music-hint{
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.details{
+  margin-top:16px;
+  color:var(--muted);
+}
+.details summary{
+  cursor:pointer;
+  font-weight:600;
+  margin-bottom:10px;
+}
+.details ul{
+  margin:10px 0 0 18px;
+}
+.tiny{ font-size:12px; margin-top:10px; }
+
+.footer{
+  margin-top:18px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* Hearts layer */
+.hearts-layer{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart{
+  position: absolute;
+  bottom: -40px;
+  opacity: 0.85;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,.18));
+}
+
+/* Love screen overlay */
+.love-screen{
+  position: fixed;
+  inset: 0;
+  display: none;
+  place-items: center;
+  z-index: 9998;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(6px);
+}
+
+.love-screen.show{
+  display: grid;
+}
+
+.love-screen-inner{
+  width: min(520px, 92vw);
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 22px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 0 50px rgba(236,72,153,0.35);
+  animation: popIn 260ms ease-out;
+}
+
+@keyframes popIn{
+  from { transform: scale(0.96); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.love-emoji{
+  font-size: 44px;
+  margin-bottom: 8px;
+}
+
+.love-title{
+  margin: 0 0 8px;
+  color: #ec4899;
+  font-size: 34px;
+}
+
+.love-text{
+  margin: 8px 0;
+  color: #111827;
+  font-size: 18px;
+}

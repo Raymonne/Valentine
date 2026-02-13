@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For My Valentine 💘</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <section class="card" aria-label="Valentine proposal card">
+      <div class="badge">💌</div>
+
+      <h1>Hey my bubu…</h1>
+      <p class="lead">I have an important question for you!!! :</p>
+
+      <h2 class="question">Will you be my Valentine? 💖</h2>
+
+      <div class="buttons">
+        <button id="yesBtn" class="btn yes" type="button">Yes! 🥰</button>
+        <button id="noBtn" class="btn no" type="button" aria-label="No (playful)">No 🙈</button>
+      </div>
+
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+
+      <div class="music">
+        <button id="musicBtn" class="btn music-btn" type="button" aria-label="Play our song">
+          ▶️ Tap to play our song
+        </button>
+        <span id="musicHint" class="music-hint">volume friendly 💗</span>
+
+        <audio id="song" preload="auto">
+          <source src="song.mp3" type="audio/mpeg" />
+          <source src="song.ogg" type="audio/ogg" />
+        </audio>
+      </div>
+
+      <details class="details">
+        <summary>Click for a few reasons I love you</summary>
+        <ul>
+          <li>Your laugh makes my whole day.</li>
+          <li>You milo abit special taste.</li>
+          <li>I’m lucky you’re my bubu.</li>
+        </ul>
+        <!-- Uncomment if you want it back
+        <p class="tiny">P.S. You can edit this list in <code>index.html</code> 😄</p>
+        -->
+      </details>
+
+      <footer class="footer">
+        <span id="dateLine"></span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Love screen overlay -->
+  <div id="loveScreen" class="love-screen" aria-hidden="true">
+    <div class="love-screen-inner">
+      <div class="love-emoji">💞</div>
+      <h2 class="love-title">YAY!!!</h2>
+      <p class="love-text">You just made me the happiest person. 🥹</p>
+      <p class="love-text"><strong>Happy Valentine’s Day, my love!</strong> 🌹</p>
+      <button id="closeLoveScreen" class="btn yes" type="button">Close 💗</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
