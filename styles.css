@@ -129,8 +129,10 @@ h1{ margin:0 0 8px; font-size:34px; color:#111827; }
   gap:12px;
   flex-wrap:wrap;
   position:relative;
-  padding-bottom:8px;
-  min-height: 56px;
+  padding: 12px;         /* gives room around edges */
+  min-height: 120px;     /* bigger playground so it stays visible */
+  overflow: hidden;      /* clips any out-of-bounds */
+  align-items: center;   /* keeps layout nice */
 }
 
 .btn{
@@ -149,9 +151,11 @@ h1{ margin:0 0 8px; font-size:34px; color:#111827; }
 .yes{ background:var(--yes); color:white; }
 .no{ background:var(--no); color:white; }
 
-.no:hover{
-  transform: scale(0.92);
-}
+/* Keep hover effect for desktop only; phones won’t hover anyway */
+.no:hover{ transform: scale(0.92); }
+
+/* Make touch interactions feel responsive */
+.no{ touch-action: manipulation; }
 
 .message{
   margin-top:16px;
@@ -299,4 +303,20 @@ h1{ margin:0 0 8px; font-size:34px; color:#111827; }
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
+}
+
+/* ====== ACCESSIBLE FOCUS ====== */
+.btn:focus-visible,
+.badge:focus-visible,
+.open-fab:focus-visible,
+.details summary:focus-visible{
+  outline: 3px solid rgba(236,72,153,0.6);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+/* ====== REDUCED MOTION ====== */
+@media (prefers-reduced-motion: reduce){
+  .card{ transition: none; }
+  .btn{ transition: none; }
 }

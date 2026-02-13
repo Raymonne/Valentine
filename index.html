@@ -5,13 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>For My Valentine 💘</title>
   <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
 </head>
 <body>
   <main class="wrap">
-    <section class="card" aria-label="Valentine proposal card">
+    <section class="card" aria-label="Valentine proposal card" id="valentineCard">
 
       <!-- Toggle Envelope Button -->
-      <button id="toggleCardBtn" class="badge" type="button" aria-label="Hide card">
+      <button
+        id="toggleCardBtn"
+        class="badge"
+        type="button"
+        aria-label="Hide card"
+        aria-expanded="true"
+        aria-controls="valentineCard"
+      >
         💌
       </button>
 
@@ -20,7 +28,7 @@
 
       <h2 class="question">Will you be my Valentine? 💖</h2>
 
-      <div class="buttons">
+      <div class="buttons" id="buttonsArea">
         <button id="yesBtn" class="btn yes" type="button">Yes! 🥰</button>
         <button id="noBtn" class="btn no" type="button">No 🙈</button>
       </div>
@@ -56,13 +64,20 @@
   </main>
 
   <!-- Reopen Button -->
-  <button id="openCardFab" class="open-fab" type="button">
+  <button id="openCardFab" class="open-fab" type="button" aria-label="Open card">
     Open 💌
   </button>
 
-  <!-- Love Screen -->
-  <div id="loveScreen" class="love-screen" aria-hidden="true">
-    <div class="love-screen-inner">
+  <!-- Love Screen (Modal) -->
+  <div
+    id="loveScreen"
+    class="love-screen"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Valentine message"
+  >
+    <div class="love-screen-inner" role="document">
       <div class="love-emoji">💞</div>
       <h2 class="love-title">YAY!!!</h2>
       <p class="love-text">You just made me the happiest person. 🥹</p>
@@ -72,7 +87,5 @@
       </button>
     </div>
   </div>
-
-  <script src="script.js"></script>
 </body>
 </html>

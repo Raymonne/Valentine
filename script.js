@@ -8,61 +8,119 @@
   const toggleCardBtn = $("toggleCardBtn");
   const openCardFab = $("openCardFab");
   const dateLine = $("dateLine");
+
   const loveScreen = $("loveScreen");
   const closeLoveScreen = $("closeLoveScreen");
+
   const song = $("song");
   const musicBtn = $("musicBtn");
   const musicHint = $("musicHint");
 
-  if (dateLine)
-    dateLine.textContent = `Made with love on ${new Date().toLocaleDateString()}`;
+  // Hard guard: if anything essential is missing, do nothing (prevents page-breaking errors)
+  if (!yesBtn || !noBtn || !msg || !card || !toggleCardBtn || !openCardFab || !loveScreen || !closeLoveScreen || !musicBtn) {
+    return;
+  }
 
-  /* ===== Envelope Toggle ===== */
+  const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
+
+  if (dateLine) {
+    dateLine.textContent = `Made with love on ${new Date().toLocaleDateString()}`;
+  }
+
+  /* =========================
+     Envelope Toggle
+  ========================= */
 
   function hideCard() {
     card.classList.add("is-hidden");
     openCardFab.classList.add("show");
+
+    toggleCardBtn.setAttribute("aria-expanded", "false");
+    toggleCardBtn.setAttribute("aria-label", "Show card");
   }
 
   function showCard() {
     card.classList.remove("is-hidden");
     openCardFab.classList.remove("show");
+
+    toggleCardBtn.setAttribute("aria-expanded", "true");
+    toggleCardBtn.setAttribute("aria-label", "Hide card");
   }
 
   toggleCardBtn.addEventListener("click", () => {
     card.classList.contains("is-hidden") ? showCard() : hideCard();
   });
 
-  openCardFab.addEventListener("click", showCard);
+  openCardFab.addEventListener("click", () => {
+    showCard();
+    // Put focus somewhere sensible when reopened
+    yesBtn.focus();
+  });
 
-  /* ===== Love Screen ===== */
+  /* =========================
+     Love Screen (Modal)
+  ========================= */
+
+  let lastFocusEl = null;
 
   function showLoveScreen() {
+    lastFocusEl = document.activeElement;
+
     loveScreen.classList.add("show");
+    loveScreen.setAttribute("aria-hidden", "false");
+
+    // Move focus into modal
+    closeLoveScreen.focus();
   }
 
   function hideLoveScreen() {
     loveScreen.classList.remove("show");
+    loveScreen.setAttribute("aria-hidden", "true");
+
+    // Restore focus
+    if (lastFocusEl && typeof lastFocusEl.focus === "function") {
+      lastFocusEl.focus();
+    } else {
+      yesBtn.focus();
+    }
   }
 
   closeLoveScreen.addEventListener("click", hideLoveScreen);
+
   loveScreen.addEventListener("click", (e) => {
     if (e.target === loveScreen) hideLoveScreen();
   });
 
-  /* ===== YES Button ===== */
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && loveScreen.classList.contains("show")) {
+      hideLoveScreen();
+    }
+  });
+
+  /* =========================
+     YES Button
+  ========================= */
 
   yesBtn.addEventListener("click", () => {
     msg.innerHTML = `
       <p>YAY!! 💞 I can’t wait. I love you.</p>
       <p><strong>Happy Valentine’s Day!</strong> 🌹</p>
     `;
-    megaConfetti();
-    heartExplosion();
+
+    if (!prefersReducedMotion) {
+      megaConfetti();
+      heartExplosion();
+    }
     showLoveScreen();
   });
 
-  /* ===== NO Button Dodge ===== */
+  /* =========================
+     NO Button Dodge (Desktop + Phones)
+  ========================= */
+
+   /* =========================
+     NO Button Dodge (Desktop + Phones)
+  ========================= */
 
   const noPhrases = [
     "Are you sure? 🥺",
@@ -73,13 +131,18 @@
   ];
   let noCount = 0;
 
+  const buttonsArea = document.getElementById("buttonsArea");
+
   function moveNoButton() {
-    const bounds = card.getBoundingClientRect();
+    if (!buttonsArea) return;
+
+    const areaRect = buttonsArea.getBoundingClientRect();
     const btnRect = noBtn.getBoundingClientRect();
 
-    const padding = 10;
-    const maxX = bounds.width - btnRect.width - padding;
-    const maxY = bounds.height - btnRect.height - padding;
+    const padding = 8;
+
+    const maxX = Math.max(0, areaRect.width - btnRect.width - padding * 2);
+    const maxY = Math.max(0, areaRect.height - btnRect.height - padding * 2);
 
     const x = padding + Math.random() * maxX;
     const y = padding + Math.random() * maxY;
@@ -90,18 +153,33 @@
 
     noCount++;
     if (noCount % 2 === 0) {
-      noBtn.textContent =
-        noPhrases[Math.floor(Math.random() * noPhrases.length)];
+      noBtn.textContent = noPhrases[Math.floor(Math.random() * noPhrases.length)];
     }
   }
 
-  noBtn.addEventListener("mouseenter", moveNoButton);
-  noBtn.addEventListener("touchstart", (e) => {
+  // Desktop “hover”
+  noBtn.addEventListener("pointerenter", moveNoButton);
+
+  // Phones/tablets: run away when they try to tap it
+  noBtn.addEventListener(
+    "pointerdown",
+    (e) => {
+      e.preventDefault();
+      moveNoButton();
+    },
+    { passive: false }
+  );
+
+  // Also block click just in case
+  noBtn.addEventListener("click", (e) => {
     e.preventDefault();
     moveNoButton();
   });
 
-  /* ===== Confetti ===== */
+
+  /* =========================
+     Confetti
+  ========================= */
 
   function megaConfetti() {
     for (let i = 0; i < 150; i++) {
@@ -110,8 +188,7 @@
       piece.style.position = "fixed";
       piece.style.width = "6px";
       piece.style.height = "10px";
-      piece.style.background =
-        `hsl(${Math.random() * 360}, 80%, 60%)`;
+      piece.style.background = `hsl(${Math.random() * 360}, 80%, 60%)`;
       piece.style.left = Math.random() * 100 + "vw";
       piece.style.top = "-10px";
       piece.style.zIndex = 9999;
@@ -121,10 +198,7 @@
       const duration = 1500 + Math.random() * 1500;
 
       piece.animate(
-        [
-          { transform: "translateY(0)" },
-          { transform: "translateY(110vh)" }
-        ],
+        [{ transform: "translateY(0)" }, { transform: "translateY(110vh)" }],
         { duration }
       );
 
@@ -132,7 +206,9 @@
     }
   }
 
-  /* ===== Floating Hearts ===== */
+  /* =========================
+     Floating Hearts (Paused when tab hidden)
+  ========================= */
 
   const heartsLayer = document.createElement("div");
   heartsLayer.className = "hearts-layer";
@@ -163,28 +239,62 @@
     setTimeout(() => h.remove(), duration);
   }
 
-  setInterval(spawnHeart, 500);
+  let heartTimer = null;
 
-  function heartExplosion() {
-    for (let i = 0; i < 20; i++) {
-      spawnHeart();
-    }
+  function startHearts() {
+    if (prefersReducedMotion) return;
+    if (heartTimer) return;
+    heartTimer = setInterval(spawnHeart, 500);
   }
 
-  /* ===== Music ===== */
+  function stopHearts() {
+    if (!heartTimer) return;
+    clearInterval(heartTimer);
+    heartTimer = null;
+  }
 
-  if (song) song.volume = 0.6;
+  function heartExplosion() {
+    for (let i = 0; i < 20; i++) spawnHeart();
+  }
+
+  // Start by default
+  startHearts();
+
+  // Pause when tab/app is not visible (mobile battery saver)
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopHearts();
+    else startHearts();
+  });
+
+  /* =========================
+     Music
+  ========================= */
+
+  if (song) {
+    song.volume = 0.6;
+  }
 
   musicBtn.addEventListener("click", async () => {
+    if (!song) {
+      musicHint.textContent = "missing song file";
+      return;
+    }
+
     if (song.paused) {
-      await song.play();
-      musicBtn.textContent = "⏸️ Tap to pause our song";
-      musicHint.textContent = "playing 💗";
+      try {
+        await song.play();
+        musicBtn.textContent = "⏸️ Tap to pause our song";
+        musicBtn.classList.add("playing");
+        musicHint.textContent = "playing 💗";
+      } catch (err) {
+        // Common on mobile if codec/file/path is wrong
+        musicHint.textContent = "can't play on this device 😭";
+      }
     } else {
       song.pause();
       musicBtn.textContent = "▶️ Tap to play our song";
+      musicBtn.classList.remove("playing");
       musicHint.textContent = "paused";
     }
   });
-
 })();
